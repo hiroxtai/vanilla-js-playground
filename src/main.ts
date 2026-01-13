@@ -3,12 +3,16 @@ import './style.css';
 // Counter state
 let count = 0;
 
-// DOM Elements
-const app = document.querySelector<HTMLDivElement>('#app');
-
-if (!app) {
-  throw new Error('App element not found');
+// Get app element with type assertion after null check
+function getAppElement(): HTMLDivElement {
+  const app = document.querySelector<HTMLDivElement>('#app');
+  if (!app) {
+    throw new Error('App element not found');
+  }
+  return app;
 }
+
+const app = getAppElement();
 
 // Render the application
 function render(): void {
