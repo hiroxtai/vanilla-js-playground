@@ -1,3 +1,20 @@
 @import "tailwindcss";
 
 /* Vanilla JS Playground - Custom Styles */
+
+/* Logo spin animation */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Apply spin animation on hover when prefers-reduced-motion is not set */
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) img:hover {
+    animation: logo-spin 20s linear infinite;
+  }
+}
